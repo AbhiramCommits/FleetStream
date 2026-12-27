@@ -11,6 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+      - name: No local paths in committed files
+        shell: bash
+        run: |
+          if git grep -nI '/[U]sers/' -- ':!*.lock'; then
+            echo "Local paths found: write them relative to the repo root."; exit 1
+          fi
       - name: Set up JDK 21
         uses: actions/setup-java@v3
         with:
